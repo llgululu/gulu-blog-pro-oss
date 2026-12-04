@@ -1,0 +1,79 @@
+# The frontend is served by an nginx on the HOST (not a container) which also
+# terminates HTTPS and reverse-proxies /api and /uploads to the app below.
+# See nginx.conf for the host site template.
+services:
+  app:
+    image: gulu-blog-pro-app:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    # Override the connection settings for the container network. These take
+    # precedence over .env (which targets localhost for local development).
+    environment:
+      MONGO_URI: mongodb://${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}:${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}@mongo:27017/${MONGO_DB_NAME:-gulu_blog}?authSource=admin
+      REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env (must be non-empty for docker)}
+      GIN_MODE: release
+      # the host nginx proxies to 127.0.0.1:8000 — keep these fixed even if
+      # .env changes them.
+      SERVER_PORT: "8000"
+      SERVER_HOST: "0.0.0.0"
+      # Trust only the actual host nginx source as seen inside this network.
+      TRUSTED_PROXIES: ${DOCKER_TRUSTED_PROXIES:?set DOCKER_TRUSTED_PROXIES to the actual Docker gateway IP (see deployment docs section 7.6)}
+      UPLOAD_DIR: /app/uploads
+      AI_ALLOWED_PRIVATE_HOSTS: ${AI_ALLOWED_PRIVATE_HOSTS:-}
+    ports:
+      # Bound to loopback only: reachable by the host nginx, not the public
+      # network.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - upload_data:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:6
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?set MONGO_ROOT_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping: 1}).ok' | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env (must be non-empty for docker)}
+    environment:
+      # Used by the healthcheck below.
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  redis_data:
+  upload_data:

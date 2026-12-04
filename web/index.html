@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#22d3ee" />
+    <title>Gulu Blog</title>
+
+    <!-- SEO defaults (useSeo updates these per route at runtime) -->
+    <meta name="description" content="Gulu Blog — 一个关于编程与技术的个人博客，分享 Go、Vue3、全栈开发笔记。" />
+    <meta name="keywords" content="博客, 技术博客, 编程, Go, Vue3, MongoDB, 全栈开发" />
+    <meta name="author" content="Gulu Blog" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gulu Blog" />
+    <meta property="og:title" content="Gulu Blog" />
+    <meta property="og:description" content="一个关于编程与技术的个人博客。" />
+    <meta property="og:image" content="/apple-touch-icon.png" />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gulu Blog" />
+    <meta name="twitter:description" content="一个关于编程与技术的个人博客。" />
+    <meta name="twitter:image" content="/apple-touch-icon.png" />
+
+    <!-- Base structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Gulu Blog",
+        "logo": "/apple-touch-icon.png"
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply persisted theme before first paint to avoid flash of wrong theme
+      ;(function () {
+        try {
+          var pref = localStorage.getItem('blog-theme') || 'system'
+          var mql = window.matchMedia('(prefers-color-scheme: dark)')
+          var dark = pref === 'dark' || (pref === 'system' && mql.matches)
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

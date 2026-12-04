@@ -1,0 +1,12 @@
+# Override for servers that should NOT compile anything (e.g. low-memory VPS).
+# The app image is assembled from a locally cross-compiled binary that you
+# upload first:
+#   server/bin/server-linux-amd64   (make build-linux)
+#
+# Usage on the server:
+#   docker compose -f docker-compose.yml -f docker-compose.prebuilt.yml up -d --build
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prebuilt

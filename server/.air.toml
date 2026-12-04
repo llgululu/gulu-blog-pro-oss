@@ -1,0 +1,55 @@
+# Air 热加载配置 —— 在 server/ 目录下运行 `air`
+# 文档: https://github.com/air-verse/air
+root = "."
+testdata_dir = "testdata"
+tmp_dir = "tmp"
+
+[build]
+  # 构建命令：编译入口 ./cmd/server 到临时目录
+  # 产物统一带 .exe 后缀：Windows 必须如此才能执行，Linux/macOS 下 .exe 只是文件名、同样可运行
+  cmd = "go build -o ./tmp/main.exe ./cmd/server"
+  # 编译产物路径（与上面 -o 保持一致）
+  bin = "./tmp/main.exe"
+  # 实际运行命令（可在此追加运行参数）
+  full_bin = ""
+  args_bin = []
+  # 监听这些后缀的文件变化
+  include_ext = ["go", "tpl", "tmpl", "html"]
+  # 不监听的目录
+  exclude_dir = ["tmp", "vendor", "testdata", "uploads", "bin"]
+  # 不监听的文件
+  exclude_file = []
+  # 用正则排除测试文件，避免改测试也重启
+  exclude_regex = ["_test.go"]
+  # 仅在文件内容真正变化时才重建
+  exclude_unchanged = true
+  follow_symlink = false
+  # 检测到变更后延迟 1s 再构建（合并连续保存）
+  delay = 1000
+  # 编译错误日志（已被 .gitignore 的 *.log 忽略）
+  log = "build-errors.log"
+  # 发送 SIGINT 触发优雅退出（main.go 已实现 graceful shutdown）
+  send_interrupt = true
+  # 发出中断后最多等 2s 再强制结束
+  kill_delay = "2s"
+  stop_on_root = false
+  rerun = false
+  rerun_delay = 500
+
+[color]
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[log]
+  time = true
+  main_only = false
+
+[misc]
+  # 退出 air 时不清理 tmp 目录
+  clean_on_exit = false
+
+[screen]
+  clear_on_rebuild = false
+  keep_scroll = true

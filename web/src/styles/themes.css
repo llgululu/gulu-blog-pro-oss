@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Theme tokens — "Signal" 青电·几何 (electric cyan → emerald, no purple)
+   CSS custom properties driven (light = :root, dark = .dark).
+   Display type: Space Grotesk (geometric sans). Glow-forward, techno feel.
+   ========================================================================== */
+
+:root {
+  /* light mode — cool off-white */
+  --bg-primary: #f5fafa;
+  --bg-secondary: #e9f2f3;
+  --bg-tertiary: #d8e8ea;
+  --text-primary: #0a1417;
+  --text-secondary: #5a6e72;
+
+  /* cyan → emerald accent (darkened for contrast on light) */
+  --accent: #0e7490;
+  --accent-hover: #0891b2;
+  --accent-rgb: 14, 116, 144;
+  --accent-2: #047857;
+  --accent-2-rgb: 4, 120, 87;
+  --on-accent: #ffffff;
+
+  --border: rgba(10, 20, 23, 0.1);
+
+  /* Field help sits above page controls and below modal overlays. */
+  --z-field-help: 85;
+
+  /* Modal dimming is separate from the opaque dialog surface. */
+  --modal-backdrop: rgba(0, 0, 0, 0.6);
+  --image-preview-backdrop: rgba(0, 0, 0, 0.8);
+
+  /* Keep native text pointers in light mode; dark mode provides contrast. */
+  --editor-text-cursor: text;
+
+  /* Single-line control geometry is independent of content font size. */
+  --control-height: 2.5rem;
+  --control-height-compact: 2.25rem;
+
+  /* glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(10, 20, 23, 0.08);
+  --glass-shadow: 0 8px 32px rgba(10, 20, 23, 0.12);
+
+  /* aurora / display gradient + glow */
+  --display-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+  --glow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 8px 30px rgba(var(--accent-rgb), 0.18);
+
+  /* motion */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* fonts */
+  --font-sans: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans SC', ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* White I-beam with a black outline stays visible over editor text. */
+  --editor-text-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 5h6m-3 0v14m-3 0h6' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M9 5h6m-3 0v14m-3 0h6' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text;
+
+  /* dark mode — deep cyan-tinted ink */
+  --bg-primary: #07090c;
+  --bg-secondary: #0f141a;
+  --bg-tertiary: #17202a;
+  --text-primary: #e6f0f2;
+  --text-secondary: #8aa0a6;
+
+  /* electric cyan + emerald */
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-rgb: 34, 211, 238;
+  --accent-2: #34d399;
+  --accent-2-rgb: 52, 211, 153;
+  --on-accent: #07090c;
+
+  --border: rgba(255, 255, 255, 0.09);
+
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  --display-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
+  --glow: 0 0 0 1px rgba(var(--accent-rgb), 0.3), 0 8px 36px rgba(var(--accent-rgb), 0.22);
+
+  color-scheme: dark;
+}

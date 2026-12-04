@@ -1,0 +1,44 @@
+# Binaries
+bin/
+tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+.playwright-mcp
+# Go workspace
+vendor/
+
+# Node.js
+node_modules/
+dist/
+
+# Environment
+.env
+
+# Uploads
+uploads/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backups
+backups/
+gui-test-screenshots/
+
+# Redis dump
+*.rdb
